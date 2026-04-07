@@ -1,0 +1,148 @@
+.tours {
+  background-color: #0a0a0a;
+}
+
+.tours-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  margin-top: 50px;
+}
+
+.tours-info h3 {
+  color: #f75e9b;
+  font-size: 2rem;
+  margin-bottom: 25px;
+  font-weight: bold;
+}
+
+.tours-info p {
+  color: #ccc;
+  line-height: 1.7;
+  margin-bottom: 20px;
+  font-size: 1rem;
+}
+
+.tours-info strong {
+  color: #f75e9b;
+}
+
+.tours-btn {
+  margin-top: 20px;
+  padding: 12px 30px;
+  background-color: #f75e9b;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: bold;
+}
+
+.tours-btn:hover {
+  background-color: #ff0044;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 0, 102, 0.3);
+}
+
+.tours-gallery {
+  position: relative;
+}
+
+.tours-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 15px;
+  height: 400px;
+}
+
+.tour-image {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.tour-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.tour-image:hover img {
+  transform: scale(1.1);
+}
+
+.tour-image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.8) 100%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 15px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.tour-image:hover .tour-image-overlay {
+  opacity: 1;
+}
+
+.tour-image-overlay span {
+  color: #fff;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 968px) {
+  .tours-content {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .tours-grid {
+    height: 350px;
+  }
+}
+
+@media (max-width: 768px) {
+  .tours-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 150px);
+    height: auto;
+    gap: 10px;
+  }
+  
+  .tours-info h3 {
+    font-size: 1.6rem;
+  }
+  
+  .tours-info p {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .tours-info h3 {
+    font-size: 1.4rem;
+  }
+  
+  .tours-info p {
+    font-size: 0.9rem;
+  }
+  
+  .tours-grid {
+    grid-template-rows: repeat(4, 120px);
+  }
+}
